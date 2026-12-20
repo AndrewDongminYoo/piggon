@@ -97,7 +97,7 @@ select throws_ok(
 
 select throws_ok(
   $$update public.visits
-    set visited_on = current_date + 1
+    set visited_on = (now() at time zone 'Asia/Seoul')::date + 1
     where id = 'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee'$$,
   '23514',
   null,
